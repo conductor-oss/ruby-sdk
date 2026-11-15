@@ -101,7 +101,7 @@ jobs:
           bundler-cache: true
 
       - name: Download gem artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: conductor_ruby-${{ needs.verify.outputs.version }}
 
@@ -139,7 +139,7 @@ jobs:
           bundler-cache: true
 
       - name: Download gem artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: conductor_ruby-${{ needs.verify.outputs.version }}
 
@@ -172,7 +172,7 @@ jobs:
       contents: write
     steps:
       - name: Download gem artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: conductor_ruby-${{ needs.verify.outputs.version }}
 

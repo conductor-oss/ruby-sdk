@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2]
+
+### Security
+
+- Raised runtime dependency floors to patched releases (#37)
+  - `concurrent-ruby` now `>= 1.3.7` (CVE-2026-54906, CVE-2026-54904)
+  - `faraday` now `>= 2.14.3` (CVE-2026-54297)
+- Bumped dev-only `addressable` to 2.9.0 in `Gemfile.lock` (CVE-2026-35611) (#37)
+
+### Removed
+
+- `TaskType::LAMBDA`, deprecated in Conductor. Use `TaskType::INLINE` instead. Existing workflows that contain LAMBDA tasks still deserialize (#28)
+
+### Fixed
+
+- Gem verification in the release workflow (#31)
+
 ## [0.1.1]
 
 ### Added

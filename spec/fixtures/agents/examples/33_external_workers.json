@@ -8,16 +8,35 @@
     "timeoutSeconds": 0,
     "tools": [
       {
-        "description": "Format a data dictionary into a human-readable string.",
+        "description": "Format the case details into a human-readable string.",
         "inputSchema": {
           "properties": {
-            "data": {
-              "additionalProperties": {},
-              "type": "object"
+            "cancellation_status": {
+              "type": "string"
+            },
+            "customer": {
+              "type": "string"
+            },
+            "inventory_status": {
+              "type": "string"
+            },
+            "order_id": {
+              "type": "string"
+            },
+            "product_id": {
+              "type": "string"
+            },
+            "quantity_available": {
+              "type": "integer"
             }
           },
           "required": [
-            "data"
+            "customer",
+            "order_id",
+            "product_id",
+            "cancellation_status",
+            "inventory_status",
+            "quantity_available"
           ],
           "type": "object"
         },

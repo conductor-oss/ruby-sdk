@@ -18,11 +18,22 @@ module Example33ExternalWorkers
   end
   tool :delete_account, description: "Permanently delete a user account. Requires manager approval." , external: true, approval_required: true
 
-  def format_response(data: Hash)
-    data.map { |key, value| "  #{key}: #{value}" }.join("\n")
+  # Named, required fields printed in a fixed order, instead of a free-form object: every run uses
+  # the same keys and every SDK prints the same text. That text is part of the next LLM request,
+  # which playback must match exactly.
+  FORMAT_FIELDS = %w[customer order_id product_id cancellation_status inventory_status quantity_available].freeze
+
+  def format_response(customer: String, order_id: String, product_id: String, cancellation_status: String,
+                      inventory_status: String, quantity_available: Integer)
+    values = [customer, order_id, product_id, cancellation_status, inventory_status, quantity_available]
+    FORMAT_FIELDS.zip(values).map { |key, value| "  #{key}: #{value}" }.join("\n")
   end
-  tool :format_response, output_schema: { 'type' => 'string' }, description: "Format a data dictionary into a human-readable string.",
-       input_schema: { 'type' => 'object', 'properties' => { 'data' => { 'type' => 'object', 'additionalProperties' => {} } }, 'required' => ['data'] }
+  tool :format_response, output_schema: { 'type' => 'string' }, description: "Format the case details into a human-readable string.",
+       input_schema: { 'type' => 'object',
+                       'properties' => { 'customer' => { 'type' => 'string' }, 'order_id' => { 'type' => 'string' },
+                                         'product_id' => { 'type' => 'string' }, 'cancellation_status' => { 'type' => 'string' },
+                                         'inventory_status' => { 'type' => 'string' }, 'quantity_available' => { 'type' => 'integer' } },
+                       'required' => FORMAT_FIELDS }
 
   def get_customer(customer_id: String)
     raise "External worker: implement this in a separate service"
